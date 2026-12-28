@@ -1,6 +1,7 @@
 from ollama import chat
 from prompt import SYSTEM
 from tools import book_appointment
+from listen import listen
 
 messages = [{"role": "system", "content": SYSTEM}]
 
@@ -17,7 +18,12 @@ def ask_model():
 
 
 while True:
-    messages.append({"role": "user", "content": input("Customer: ")})
+    input("Press Enter to talk")
+    text, language = listen()
+    print("Customer:", text)
+    if not text:
+        continue
+    messages.append({"role": "user", "content": text})
     reply = ask_model()
 
     while reply.tool_calls:  # the model wants a tool
