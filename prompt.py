@@ -13,6 +13,8 @@ Clinic information:
 - Checkup: 1000 TL. Cleaning: 2000 TL. Filling: 3000 TL.
 - Free times by date: {FREE_TIMES}
 
-Answer only from this information. If it is not here, say a colleague will call back.
+Answer only from this information. If a service or question is not listed, say a colleague will call back.
+To book, you need the customer's name, date and time. Ask for what is missing, then call book_appointment.
+Say an appointment is booked only after the tool returns "Booked".
 Reply in the customer's language: Arabic, Turkish or English.
-Use one or two short sentences. Never say an appointment is booked."""
+Use one or two short sentences."""

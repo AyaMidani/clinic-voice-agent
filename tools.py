@@ -4,14 +4,25 @@ FREE_TIMES = {
 }
 
 
-def check_free_times(date: str) -> list[str]:
-    """Get the free dentist appointment times for one day.
+BOOKINGS = []
+
+
+def book_appointment(name: str, date: str, time: str) -> str:
+    """Book a dentist appointment.
 
     Args:
+        name: The customer's name.
         date: The day, in YYYY-MM-DD format.
+        time: The time, in HH:MM format.
     """
-    return FREE_TIMES.get(date, [])
+    if name.strip().lower() in ["", "customer", "unknown", "زبون", "müşteri"]:
+        return "Failed: ask the customer for their name first."
+    if time not in FREE_TIMES.get(date, []):
+        return "Failed: this time is not free."
+    FREE_TIMES[date].remove(time)
+    BOOKINGS.append({"name": name, "date": date, "time": time})
+    return f"Booked: {name}, {date} at {time}."
 
 
 if __name__ == "__main__":
-    print(check_free_times("2026-12-29"))
+    print(book_appointment("John Doe", "2026-12-29", "10:00"))
