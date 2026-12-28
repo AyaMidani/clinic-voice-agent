@@ -2,6 +2,7 @@ from ollama import chat
 from prompt import SYSTEM
 from tools import book_appointment
 from listen import listen
+from speak import speak
 
 messages = [{"role": "system", "content": SYSTEM}]
 
@@ -40,3 +41,4 @@ while True:
         reply = ask_model()  # now it knows the result
 
     print("Agent:", reply.content)
+    speak(reply.content, language)
