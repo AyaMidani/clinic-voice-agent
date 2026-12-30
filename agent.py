@@ -1,17 +1,21 @@
 from ollama import chat
 from prompt import SYSTEM
-from tools import book_appointment
+from tools import book_appointment, cancel_appointment
 from listen import listen
 from speak import speak
 
 messages = [{"role": "system", "content": SYSTEM}]
+TOOLS = {
+    "book_appointment": book_appointment,
+    "cancel_appointment": cancel_appointment,
+}
 
 
 def ask_model():
     response = chat(
         model="qwen3.5:9b",
         messages=messages,
-        tools=[book_appointment],
+        tools=list(TOOLS.values()),
         think=False,
     )
     messages.append(response.message)
@@ -29,15 +33,17 @@ while True:
 
     while reply.tool_calls:  # the model wants a tool
         for call in reply.tool_calls:
-            result = book_appointment(**call.function.arguments)
-            print("   [tool]", result)
-            messages.append(
-                {
-                    "role": "tool",
-                    "tool_name": call.function.name,
-                    "content": result,
-                }
-            )
+            tool = TOOLS.get(call.function.name)
+            if tool:
+                result = tool(**call.function.arguments)
+                print("   [tool]", result)
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_name": call.function.name,
+                        "content": result,
+                    }
+                )
         reply = ask_model()  # now it knows the result
 
     print("Agent:", reply.content)
